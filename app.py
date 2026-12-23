@@ -214,16 +214,30 @@ with tab_model:
 # ---------------------------- TAB TENTANG ------------------------------------------
 with tab_tentang:
     st.subheader("Tentang aplikasi")
+    SEMUA = ["indeks_pembangunan_kota", "jenis_kelamin", "pengalaman_relevan", "status_kuliah", "pendidikan",
+             "jurusan", "lama_pengalaman_thn", "ukuran_perusahaan", "tipe_perusahaan", "jeda_pindah_kerja_thn",
+             "jam_pelatihan", "skor_tes_awal", "jumlah_modul_selesai", "skor_kepuasan_kerja",
+             "persentase_kenaikan_gaji", "jarak_rumah_ke_kantor_km", "akses_lamaran_linkedin",
+             "estimasi_gaji_bulanan_juta", "sertifikasi_it"]
+    TIDAK_RELEVAN = ["id_peserta", "kode_departemen_asal", "tanggal_daftar",
+                     "kegiatan_ekstrakurikuler", "sumber_info", "kode_kota"]
+    LEMAH = [c for c in SEMUA if c not in FITUR]
     st.markdown(
-        """
+        f"""
 Aplikasi ini memprediksi apakah peserta pelatihan **ingin pindah kerja** (1) atau **tidak** (0)
-berdasarkan 19 fitur demografi, pendidikan, pengalaman, kondisi perusahaan, dan aktivitas pelatihan.
+berdasarkan **{len(FITUR)} fitur** demografi, pendidikan, pengalaman, kondisi perusahaan, dan kepuasan kerja.
 
-**Alur model:** pembersihan data → imputasi → winsorizing outlier → scaling → one-hot encoding →
-oversampling (hanya saat training) → Random Forest hasil `RandomizedSearchCV` (Stratified K-Fold, scoring F1).
-Seluruh tahap tersimpan dalam satu *Pipeline*, sehingga data baru otomatis diproses dengan cara yang sama.
+**Model:** {META.get('nama_model', '-')} (skenario {META.get('skenario', '-')}), dipilih berdasarkan F1-score
+tertinggi pada data uji.
 
-**Fitur yang dibuang:** `id_peserta`, `kode_departemen_asal`, `tanggal_daftar`, `kegiatan_ekstrakurikuler`,
-`sumber_info`, `kode_kota` (tidak relevan / redundan) dan `sudah_ajukan_resign` (**data leakage**).
+**Alur:** pembersihan data → imputasi (median untuk angka, "tidak diketahui" untuk kategori) →
+`RobustScaler` → One-Hot Encoding → model. Ketidakseimbangan kelas ditangani dengan **pembobotan kelas**
+(`class_weight='balanced'`), bukan oversampling. Seluruh tahap tersimpan dalam satu *Pipeline*, sehingga
+data baru diproses dengan cara yang sama seperti saat training.
+
+**Fitur yang dibuang:**
+- Tidak relevan, berupa ID, atau redundan: `{'`, `'.join(TIDAK_RELEVAN)}`
+- Data leakage: `sudah_ajukan_resign`
+- Hubungan dengan target sangat lemah dan tidak menambah kemampuan model: {', '.join('`' + c + '`' for c in LEMAH) if LEMAH else '-'}
         """
     )
