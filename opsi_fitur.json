@@ -10,15 +10,10 @@
     "ukuran_perusahaan",
     "tipe_perusahaan",
     "jeda_pindah_kerja_thn",
-    "jam_pelatihan",
-    "skor_tes_awal",
-    "jumlah_modul_selesai",
     "skor_kepuasan_kerja",
     "persentase_kenaikan_gaji",
-    "jarak_rumah_ke_kantor_km",
     "akses_lamaran_linkedin",
-    "estimasi_gaji_bulanan_juta",
-    "sertifikasi_it"
+    "estimasi_gaji_bulanan_juta"
   ],
   "kategori": {
     "jenis_kelamin": [
@@ -72,11 +67,6 @@
       "kadang",
       "sering",
       "tidak pernah"
-    ],
-    "sertifikasi_it": [
-      "data science bootcamp",
-      "sertifikasi lain",
-      "tidak ada"
     ]
   },
   "numerik": {
@@ -101,27 +91,6 @@
       "integer": false,
       "step": 0.5
     },
-    "jam_pelatihan": {
-      "min": 1.0,
-      "max": 3840.0,
-      "median": 47.0,
-      "integer": true,
-      "step": 1.0
-    },
-    "skor_tes_awal": {
-      "min": 11.1,
-      "max": 100.0,
-      "median": 62.1,
-      "integer": false,
-      "step": 0.5
-    },
-    "jumlah_modul_selesai": {
-      "min": 0.0,
-      "max": 44.0,
-      "median": 6.0,
-      "integer": true,
-      "step": 1.0
-    },
     "skor_kepuasan_kerja": {
       "min": 30.0,
       "max": 90.0,
@@ -136,13 +105,6 @@
       "integer": false,
       "step": 0.5
     },
-    "jarak_rumah_ke_kantor_km": {
-      "min": 1.0,
-      "max": 60.0,
-      "median": 30.0,
-      "integer": true,
-      "step": 1.0
-    },
     "estimasi_gaji_bulanan_juta": {
       "min": 0.22,
       "max": 43.85,
@@ -154,7 +116,7 @@
   "meta": {
     "nama_model": "Random Forest",
     "skenario": "3. Tuning",
-    "f1": 0.7114503816793893,
+    "f1": 0.7143566815697964,
     "versi_sklearn": "1.5.1"
   }
 }
