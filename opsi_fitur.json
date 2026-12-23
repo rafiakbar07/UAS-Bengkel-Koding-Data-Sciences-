@@ -115,8 +115,8 @@
   },
   "meta": {
     "nama_model": "Random Forest",
-    "skenario": "3. Tuning",
-    "f1": 0.7143566815697964,
-    "versi_sklearn": "1.5.1"
+    "skenario": "2. Preprocessing",
+    "f1": 0.7171355498721228,
+    "versi_sklearn": "1.9.0"
   }
 }
